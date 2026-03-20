@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | LearnDepth</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background: var(--bg-light);">
+
+    <nav class="scrolled">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="LearnDepth Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html" style="color: var(--primary);">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button onclick="logout()" class="btn btn-outline"
+                style="padding: 0.5rem 1rem; font-size: 0.85rem">Logout</button>
+        </div>
+    </nav>
+
+    <div style="padding: 120px 5% 60px;">
+        <div class="reveal active" style="margin-bottom: 3rem;">
+            <h1 id="welcome-msg" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Welcome back,
+                Student!</h1>
+            <p style="color: var(--text-muted);">Here is your learning analysis and progress overview.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+            <div>
+                <!-- Enrolled Courses Section -->
+                <div style="margin-bottom: 4rem;">
+                    <h2
+                        style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 2px solid var(--glass-border); padding-bottom: 0.5rem;">
+                        <i class="fas fa-book-reader" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                        Currently Enrolled
+                    </h2>
+                    <div style="display: grid; gap: 1.5rem;">
+
+                        <!-- Course Card 1 -->
+                        <div class="glass reveal active"
+                            style="padding: 1.5rem; border-radius: 20px; display: flex; gap: 1.5rem; align-items: center; transition: var(--transition);">
+                            <img src="assets/images/web-dev.jpg" alt="Course"
+                                style="width: 150px; height: 100px; border-radius: 12px; object-fit: cover;">
+                            <div style="flex: 1;">
+                                <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Advanced Web Development 2024</h3>
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="far fa-clock"></i> Last accessed 2 hours ago</span>
+                                    <a href="#" class="btn btn-primary"
+                                        style="padding: 0.5rem 1rem; font-size: 0.85rem;">Continue</a>
+                                </div>
+                            </div>
+                            <!-- Circular Progress Ring -->
+                            <div class="progress-ring" style="--progress: 65;">
+                                <span>65%</span>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 2 -->
+                        <div class="glass reveal active"
+                            style="padding: 1.5rem; border-radius: 20px; display: flex; gap: 1.5rem; align-items: center; transition: var(--transition);">
+                            <img src="assets/images/python.jpg" alt="Course"
+                                style="width: 150px; height: 100px; border-radius: 12px; object-fit: cover;">
+                            <div style="flex: 1;">
+                                <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Python for Data Science & AI</h3>
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);"><i
+                                            class="far fa-clock"></i> Last accessed yesterday</span>
+                                    <a href="#" class="btn btn-primary"
+                                        style="padding: 0.5rem 1rem; font-size: 0.85rem;">Continue</a>
+                                </div>
+                            </div>
+                            <!-- Circular Progress Ring -->
+                            <div class="progress-ring" style="--progress: 25;">
+                                <span>25%</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Completed Courses Section -->
+                <div style="margin-bottom: 4rem;">
+                    <h2
+                        style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 2px solid var(--glass-border); padding-bottom: 0.5rem;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i> Completed
+                        Courses
+                    </h2>
+                    <div style="display: grid; gap: 1.5rem;">
+
+                        <div class="glass reveal active"
+                            style="padding: 1.5rem; border-radius: 20px; display: flex; gap: 1.5rem; align-items: center; border-left: 4px solid #10b981; opacity: 0.8;">
+                            <img src="assets/images/ui-ux.jpg" alt="Course"
+                                style="width: 100px; height: 75px; border-radius: 8px; object-fit: cover; filter: grayscale(50%);">
+                            <div style="flex: 1;">
+                                <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">UI/UX Design
+                                    Masterclass</h3>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">Completed on Oct 12,
+                                    2023</span>
+                            </div>
+                            <div class="progress-ring"
+                                style="--progress: 100; background: conic-gradient(#10b981 calc(100 * 1%), var(--glass-border) 0); color: #10b981; width: 50px; height: 50px; font-size: 0.8rem;">
+                                <span><i class="fas fa-certificate"></i></span>
+                            </div>
+                            <a href="assets/images/certificate-ui-ux.png" target="_blank" class="btn btn-outline"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View Certificate</a>
+                        </div>
+
+                        <div class="glass reveal active"
+                            style="padding: 1.5rem; border-radius: 20px; display: flex; gap: 1.5rem; align-items: center; border-left: 4px solid #10b981; opacity: 0.8;">
+                            <img src="assets/images/ml.jpg" alt="Course"
+                                style="width: 100px; height: 75px; border-radius: 8px; object-fit: cover; filter: grayscale(50%);">
+                            <div style="flex: 1;">
+                                <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">Machine
+                                    Learning A-Z</h3>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">Completed on Jan 05,
+                                    2024</span>
+                            </div>
+                            <div class="progress-ring"
+                                style="--progress: 100; background: conic-gradient(#10b981 calc(100 * 1%), var(--glass-border) 0); color: #10b981; width: 50px; height: 50px; font-size: 0.8rem;">
+                                <span><i class="fas fa-certificate"></i></span>
+                            </div>
+                            <a href="assets/images/certificate-ml.png" target="_blank" class="btn btn-outline"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View Certificate</a>
+                        </div>
+
+                        <div class="glass reveal active"
+                            style="padding: 1.5rem; border-radius: 20px; display: flex; gap: 1.5rem; align-items: center; border-left: 4px solid #10b981; opacity: 0.8;">
+                            <img src="assets/images/python.jpg" alt="Course"
+                                style="width: 100px; height: 75px; border-radius: 8px; object-fit: cover; filter: grayscale(50%);">
+                            <div style="flex: 1;">
+                                <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">Artificial
+                                    Intelligence Fundamentals</h3>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">Completed on Mar 15,
+                                    2024</span>
+                            </div>
+                            <div class="progress-ring"
+                                style="--progress: 100; background: conic-gradient(#10b981 calc(100 * 1%), var(--glass-border) 0); color: #10b981; width: 50px; height: 50px; font-size: 0.8rem;">
+                                <span><i class="fas fa-certificate"></i></span>
+                            </div>
+                            <a href="assets/images/certificate-ai.png" target="_blank" class="btn btn-outline"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View Certificate</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Explore More / Recommendations Section -->
+                <div>
+                    <h2
+                        style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 2px solid var(--glass-border); padding-bottom: 0.5rem;">
+                        <i class="fas fa-compass" style="color: #f59e0b; margin-right: 0.5rem;"></i> Recommended to Join
+                    </h2>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+
+                        <div class="glass reveal active"
+                            style="border-radius: 15px; overflow: hidden; padding-bottom: 1.5rem;">
+                            <img src="assets/images/blockchain.jpg"
+                                style="width: 100%; height: 140px; object-fit: cover;">
+                            <div style="padding: 1rem 1.5rem 0;">
+                                <span class="course-tag">Programming</span>
+                                <h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem;">Blockchain &
+                                    Web3</h4>
+                                <a href="course-details.html?id=4" class="btn btn-primary"
+                                    style="display: block; text-align: center; margin-top: 1rem; width: 100%;">Join
+                                    Course</a>
+                            </div>
+                        </div>
+
+                        <div class="glass reveal active"
+                            style="border-radius: 15px; overflow: hidden; padding-bottom: 1.5rem;">
+                            <img src="assets/images/ml.jpg" style="width: 100%; height: 140px; object-fit: cover;">
+                            <div style="padding: 1rem 1.5rem 0;">
+                                <span class="course-tag">AI</span>
+                                <h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem;">Machine Learning
+                                    A-Z</h4>
+                                <a href="course-details.html?id=5" class="btn btn-primary"
+                                    style="display: block; text-align: center; margin-top: 1rem; width: 100%;">Join
+                                    Course</a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="courses.html" class="btn btn-outline">Browse All Courses</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside>
+                <div class="glass reveal active"
+                    style="padding: 2rem; border-radius: 25px; margin-bottom: 2rem; position: sticky; top: 120px;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div
+                            style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">
+                            <span id="avatar-initial">S</span>
+                        </div>
+                        <h3 id="sidebar-name" style="font-weight: 800; font-size: 1.25rem;">Student Name</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Pro Learner</p>
+                    </div>
+
+                    <h3 style="font-weight: 800; margin-bottom: 1.5rem; font-size: 1.1rem;">Analysis & Stats</h3>
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-muted); font-size: 0.95rem;">Courses Joined</span>
+                            <span
+                                style="font-weight: 800; font-size: 1.1rem; background: rgba(79, 70, 229, 0.1); color: var(--primary); padding: 0.2rem 0.8rem; border-radius: 20px;">3</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-muted); font-size: 0.95rem;">Courses Completed</span>
+                            <span
+                                style="font-weight: 800; font-size: 1.1rem; background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 0.2rem 0.8rem; border-radius: 20px;">1</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-muted); font-size: 0.95rem;">Total Points</span>
+                            <span
+                                style="font-weight: 800; font-size: 1.1rem; background: rgba(251, 191, 36, 0.1); color: #f59e0b; padding: 0.2rem 0.8rem; border-radius: 20px;">4,250
+                                XP</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-muted); font-size: 0.95rem;">Learning Streak</span>
+                            <span
+                                style="font-weight: 800; font-size: 1.1rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 0.2rem 0.8rem; border-radius: 20px;"><i
+                                    class="fas fa-fire"></i> 5 Days</span>
+                        </div>
+                    </div>
+
+                    <h3 style="font-weight: 800; margin: 2rem 0 1rem; font-size: 1.1rem;">Achievements</h3>
+                    <div style="display: flex; gap: 1rem; justify-content: space-between;">
+                        <div style="width: 50px; height: 50px; background: rgba(79, 70, 229, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--primary);"
+                            title="Top Scholar">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #10b981;"
+                            title="Fast Learner">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #f59e0b;"
+                            title="High Scorer">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="padding: 60px 5% 40px; border-top: 1px solid var(--glass-border);">
+        <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+            &copy; 2024 LearnDepth&trade;. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('isLoggedIn')) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.name) {
+                const firstName = user.name.split(' ')[0];
+                document.getElementById('welcome-msg').innerText = `Welcome back, ${firstName}!`;
+                document.getElementById('sidebar-name').innerText = user.name;
+                document.getElementById('avatar-initial').innerText = firstName.charAt(0).toUpperCase();
+            }
+        });
+    </script>
+</body>
+
+</html>

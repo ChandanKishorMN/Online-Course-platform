@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details | LearnDepth</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="scrolled">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="LearnDepth Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <div id="course-details-container" style="padding: 120px 5% 60px;">
+        <!-- CONTENT RENDERED BY JS -->
+        <div style="text-align: center; padding: 100px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+            <p style="margin-top: 1rem;">Loading course details...</p>
+        </div>
+    </div>
+
+    <!-- Footer same as index -->
+    <footer style="padding: 60px 5% 40px; border-top: 1px solid var(--glass-border);">
+        <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+            &copy; 2024 LearnDepth&trade;. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Specific logic for course details page
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id')) || 1;
+            const course = courses.find(c => c.id === id) || courses[0];
+            
+            const container = document.getElementById('course-details-container');
+            container.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <span class="course-tag">${course.category}</span>
+                        <h1 style="font-size: 2.5rem; font-weight: 800;">${course.title}</h1>
+                    </div>
+                    <div>
+                        <button onclick="enroll()" class="btn btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;">Enroll Now</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; gap: 2rem;">
+                    <!-- Video Player Simulator -->
+                    <div class="glass reveal active" style="position: relative; width: 100%; padding-top: 40%; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+                        <img src="${course.image}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4;">
+                        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; font-size: 2rem; transition: var(--transition);" onmouseover="this.style.transform='scale(1.1)'; this.style.background='var(--primary)'" onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255,255,255,0.2)'">
+                                <i class="fas fa-play" style="margin-left: 5px;"></i>
+                            </div>
+                            <h2 style="color: white; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-top: 1.5rem;">Lesson 1: Introduction & Overview</h2>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1rem;">
+                        <!-- Left: Details -->
+                        <div class="reveal active">
+                            <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem;">About This Course</h2>
+                            <p style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.8;">${course.description} This comprehensive curriculum covers everything you need to know to become a professional in ${course.category}. The AI tutor is available to guide you through complex concepts.</p>
+                            
+                            <div style="display: flex; gap: 2rem; margin-bottom: 3rem; padding: 1.5rem; background: var(--bg-light); border-radius: 15px; border: 1px solid var(--glass-border);">
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Instructor</p>
+                                    <p style="font-weight: 800; font-size: 1.1rem;">${course.instructor}</p>
+                                </div>
+                                <div style="width: 1px; background: var(--glass-border);"></div>
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Rating</p>
+                                    <p style="font-weight: 800; font-size: 1.1rem; color: #facc15;"><i class="fas fa-star"></i> ${course.rating}</p>
+                                </div>
+                                <div style="width: 1px; background: var(--glass-border);"></div>
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Price</p>
+                                    <p style="font-weight: 800; font-size: 1.1rem; color: var(--primary);">${course.price}</p>
+                                </div>
+                            </div>
+
+                            <h2 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem;">Curriculum</h2>
+                            <div class="glass" style="border-radius: 15px; overflow: hidden; margin-bottom: 2rem;">
+                                <div style="padding: 1.25rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: rgba(79,70,229,0.05);">
+                                    <span style="font-weight: 800; color: var(--primary);"><i class="fas fa-play-circle" style="margin-right: 0.5rem;"></i> Lesson 1: Introduction & Overview</span>
+                                    <span style="font-size: 0.8rem; font-weight: 700;">12:45 <i class="fas fa-check-circle" style="color: #10b981; margin-left: 0.5rem;"></i></span>
+                                </div>
+                                <div style="padding: 1.25rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                    <span style="font-weight: 600;"><i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--text-muted);"></i> Lesson 2: Core Fundamentals</span>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">25:30</span>
+                                </div>
+                                <div style="padding: 1.25rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                    <span style="font-weight: 600;"><i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--text-muted);"></i> Lesson 3: Advanced Applications</span>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">45:10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: AI Chatbot -->
+                        <div class="glass reveal active" style="border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; height: 620px; position: sticky; top: 100px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                            <!-- Header -->
+                            <div style="padding: 1.5rem; background: linear-gradient(135deg, var(--primary), #a855f7); color: white; display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 45px; height: 45px; background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <h3 style="font-weight: 800; font-size: 1.1rem; line-height: 1.2;">LearnDepth AI Tutor</h3>
+                                    <p style="font-size: 0.8rem; opacity: 0.9;"><i class="fas fa-circle" style="color: #34d399; font-size: 0.5rem; vertical-align: middle;"></i> Online & Ready to help</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Messages Window -->
+                            <div id="ai-chat-messages" style="flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; background: var(--bg-light);">
+                                <div style="display: flex; gap: 1rem; max-width: 90%;">
+                                    <div style="width: 30px; height: 30px; background: linear-gradient(135deg, var(--primary), #a855f7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; flex-shrink: 0;"><i class="fas fa-robot"></i></div>
+                                    <div style="background: var(--card-bg); padding: 1rem; border-radius: 0 15px 15px 15px; border: 1px solid var(--glass-border); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                                        <p style="font-size: 0.95rem; margin-bottom: 0.5rem; font-weight: 500;">Hi! I'm your AI Tutor for <strong>${course.title}</strong>.</p>
+                                        <p style="font-size: 0.9rem; color: var(--text-dark);">I can summarize the current video lesson or answer any doubts you have while you watch. How can I help you learn today?</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div style="padding: 1rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.5rem; background: var(--card-bg);">
+                                <button onclick="aiSummarize()" class="btn btn-outline" style="padding: 0.6rem; font-size: 0.85rem; flex: 1; border-radius: 8px;"><i class="fas fa-file-alt" style="margin-right:0.3rem;"></i> Summarize</button>
+                                <button onclick="aiAskDoubt()" class="btn btn-outline" style="padding: 0.6rem; font-size: 0.85rem; flex: 1; border-radius: 8px;"><i class="fas fa-question-circle" style="margin-right:0.3rem;"></i> Ask Doubt</button>
+                            </div>
+                            
+                            <!-- Input Box -->
+                            <div style="padding: 1rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.5rem; background: var(--card-bg);">
+                                <input type="text" id="ai-input" placeholder="Ask a question about the lesson..." style="flex: 1; padding: 0.8rem 1rem; border-radius: 20px; border: 1px solid var(--glass-border); background: var(--bg-light); color: var(--text-dark); outline: none; transition: border 0.3s;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--glass-border)'" onkeypress="if(event.key === 'Enter') aiSendMessage()">
+                                <button onclick="aiSendMessage()" style="width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--primary); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // AI Chatbot Logic
+        function appendMessage(sender, text) {
+            const chat = document.getElementById('ai-chat-messages');
+            const msgDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                msgDiv.style.cssText = "display: flex; gap: 1rem; max-width: 90%; align-self: flex-end; flex-direction: row-reverse;";
+                msgDiv.innerHTML = `
+                    <div style="width: 30px; height: 30px; background: var(--text-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; flex-shrink: 0;"><i class="fas fa-user"></i></div>
+                    <div style="background: var(--primary); color: white; padding: 1rem; border-radius: 15px 0 15px 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <p style="font-size: 0.95rem;">${text}</p>
+                    </div>
+                `;
+            } else {
+                msgDiv.style.cssText = "display: flex; gap: 1rem; max-width: 90%;";
+                msgDiv.innerHTML = `
+                    <div style="width: 30px; height: 30px; background: linear-gradient(135deg, var(--primary), #a855f7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; flex-shrink: 0;"><i class="fas fa-robot"></i></div>
+                    <div style="background: var(--card-bg); padding: 1rem; border-radius: 0 15px 15px 15px; border: 1px solid var(--glass-border); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <p style="font-size: 0.95rem; color: var(--text-dark); line-height: 1.5;">${text}</p>
+                    </div>
+                `;
+            }
+            
+            chat.appendChild(msgDiv);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function appendTypingIndicator() {
+            const chat = document.getElementById('ai-chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.style.cssText = "display: flex; gap: 1rem; max-width: 90%;";
+            typingDiv.innerHTML = `
+                <div style="width: 30px; height: 30px; background: linear-gradient(135deg, var(--primary), #a855f7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; flex-shrink: 0;"><i class="fas fa-robot"></i></div>
+                <div style="background: var(--card-bg); padding: 1rem; border-radius: 0 15px 15px 15px; border: 1px solid var(--glass-border); display: flex; gap: 4px; align-items: center;">
+                    <span style="display:block;width:6px;height:6px;background:var(--text-muted);border-radius:50%;animation: pulse 1s infinite alternate;"></span>
+                    <span style="display:block;width:6px;height:6px;background:var(--text-muted);border-radius:50%;animation: pulse 1s infinite alternate 0.2s;"></span>
+                    <span style="display:block;width:6px;height:6px;background:var(--text-muted);border-radius:50%;animation: pulse 1s infinite alternate 0.4s;"></span>
+                </div>
+            `;
+            chat.appendChild(typingDiv);
+            chat.scrollTop = chat.scrollHeight;
+            return typingDiv;
+        }
+
+        function removeTypingIndicator() {
+            const ind = document.getElementById('typing-indicator');
+            if (ind) ind.remove();
+        }
+
+        // Connect to actual LLM
+        async function processCoursePrompt(text, context) {
+            appendMessage('user', text);
+            document.getElementById('ai-input').value = '';
+            appendTypingIndicator();
+
+            const apiKey = localStorage.getItem('learndepth_gemini_key');
+            if (!apiKey) {
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    appendMessage('bot', "To use the Advanced AI Tutor (like ChatGPT/Gemini), you need to set your API Key.<br><br>Click the ⚙️ <strong>Gear Icon</strong> on the floating global chat widget (bottom right of the screen) to enter your Gemini API key. <a href='https://aistudio.google.com/app/apikey' target='_blank' style='color:var(--primary);text-decoration:underline;'>Get one for free here</a>.");
+                }, 800);
+                return;
+            }
+
+            const reply = await window.callGeminiAPI(text, apiKey, context);
+            removeTypingIndicator();
+            appendMessage('bot', window.parseMarkdown(reply));
+        }
+
+        function aiSummarize() {
+            processCoursePrompt("Can you summarize the concept of this current lesson? Give me a 3 bullet point breakdown of what I am learning.", "Context: The user is currently watching Lesson 1 of " + window.location.search);
+        }
+
+        function aiAskDoubt() {
+            appendMessage('user', "I have a doubt about the topic.");
+            appendTypingIndicator();
+            
+            setTimeout(() => {
+                removeTypingIndicator();
+                appendMessage('bot', "Of course! What specifically are you confused about? You can type your question in the text box below. I am powered by Advanced Gemini AI and can answer anything accurately.");
+                document.getElementById('ai-input').focus();
+            }, 600);
+        }
+
+        function aiSendMessage() {
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (!text) return;
+            processCoursePrompt(text, "Context: The user is taking a course and asking a specific question.");
+        }
+
+        function enroll() {
+            if (localStorage.getItem('isLoggedIn')) {
+                alert('Success! You have enrolled in this course. Visit your dashboard to start learning.');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Please login or create an account to enroll.');
+                window.location.href = 'signup.html';
+            }
+        }
+
+    </script>
+</body>
+</html>
